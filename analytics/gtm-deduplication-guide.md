@@ -64,7 +64,8 @@ Cada vez que el widget AFRUS dispara un evento, hace un `dataLayer.push({...})` 
 |----------------------|------|-----|
 | `event` | `'add_to_cart'` | Trigger |
 | `ecommerce.items[0].item_id` | string (= ID del widget) | Identifica el widget |
-| `ecommerce.items[0].price` | number | Monto seleccionado (si ya está fijado) |
+| `ecommerce.value` | number | Monto seleccionado, como número. No aparece si no hay monto o es 0 |
+| `ecommerce.items[0].price` | number o string | El mismo monto, tal como lo guarda el widget |
 | `ecommerce.currency` | string | Moneda |
 
 ### Evento `begin_checkout` (InitiateCheckout / begin_checkout)
@@ -111,7 +112,8 @@ Donde `{{DLV - ecommerce.lead_id}}` es una variable Data Layer Variable apuntand
 | `ecommerce.transaction_gateway_code` | string | **Úsalo como `eventID` en tu tag de Meta Pixel para deduplicar con AFRUS CAPI** |
 | `ecommerce.transaction_gateway_code` | string | **Úsalo también como `transaction_id` en tu tag de GA4 para deduplicar la compra** |
 | `ecommerce.lead_id` | string o number | Identifica al donante |
-| `ecommerce.items[0].price` | number | Monto donado |
+| `ecommerce.value` | number | Monto que eligió el donante, como número. Si decide cubrir las comisiones, no las incluye |
+| `ecommerce.items[0].price` | number o string | El mismo monto, tal como lo guarda el widget |
 | `ecommerce.currency` | string | Moneda |
 
 > **Importante:** AFRUS usa `transaction_gateway_code` (la referencia que devuelve la pasarela de pago) como clave de deduplicación. Hoy `transaction_id` lleva el mismo valor, pero recomendamos mapear `transaction_gateway_code`: es el campo que siempre contiene la referencia de la pasarela. Antes de septiembre de 2026, `transaction_id` llevaba el ID interno de AFRUS; si tus tags lo usan, cámbialas a `transaction_gateway_code`. La referencia interna ahora está en `ecommerce.donation_id`.
@@ -137,7 +139,7 @@ Por eso, una tag de GTM propia va a contar menos compras asíncronas que las que
 Event Name: Purchase
 Event Parameters:
   eventID: {{DLV - ecommerce.transaction_gateway_code}}   ← deduplicación con CAPI
-  value: {{DLV - ecommerce.items.0.price}}
+  value: {{DLV - ecommerce.value}}
   currency: {{DLV - ecommerce.currency}}
 ```
 
@@ -149,7 +151,7 @@ Event Parameters:
 Event Name: purchase
 Event Parameters:
   transaction_id: {{DLV - ecommerce.transaction_gateway_code}}   ← deduplicación GA4
-  value: {{DLV - ecommerce.items.0.price}}
+  value: {{DLV - ecommerce.value}}
   currency: {{DLV - ecommerce.currency}}
 ```
 
