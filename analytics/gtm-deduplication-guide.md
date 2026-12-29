@@ -2,7 +2,7 @@
 
 **Audiencia:** equipos técnicos de clientes (ad-ops, integradores) que configuran sus propias tags de Google Tag Manager y necesitan que esas tags no dupliquen eventos contra los que AFRUS ya envía por Meta Conversions API (CAPI) y Google Analytics 4 Measurement Protocol.
 
-**Última actualización:** 2026-09-25
+**Última actualización:** 2026-12-29
 
 ---
 
@@ -123,6 +123,14 @@ Donde `{{DLV - ecommerce.lead_id}}` es una variable Data Layer Variable apuntand
 
 Por eso, una tag de GTM propia va a contar menos compras asíncronas que las que AFRUS reporta.
 
+| Destino | Quién envía la compra | ¿Necesita que el donante siga en la página hasta que se confirme el pago? |
+|---------|-----------------------|---------------------------------------------------------------------------|
+| GA4 (configurado en el widget) | El servidor de AFRUS | No |
+| Meta (configurado en el widget) | El servidor de AFRUS. Con tarjeta y otros métodos de confirmación inmediata, también el navegador | No |
+| Google Ads y cualquier otra tag de tu propio GTM | Tu tag, al leer `purchase` del `dataLayer` | **Sí** |
+
+> **GA4 desde el servidor:** desde el 29 de diciembre de 2026, AFRUS envía el `purchase` a GA4 solo desde el servidor, para todos los métodos de pago. No tienes que cambiar nada en tu widget. La compra puede tardar unos minutos en llegar a GA4 después de confirmarse el pago.
+
 **Configuración recomendada de Meta Pixel tag en GTM:**
 
 ```
@@ -162,7 +170,7 @@ Event Parameters:
 
 ## Consideraciones importantes
 
-1. **El widget AFRUS ya envía estos eventos por su cuenta.** Tu tag de GTM duplicaría el envío si no usa la deduplicación. Esto es opcional — si confías solo en lo que AFRUS envía, puedes desactivar tus tags de conversión en GTM y ahorrarte la configuración.
+1. **El widget AFRUS ya envía estos eventos por su cuenta.** Tu tag de GTM duplicaría el envío si no usa la deduplicación. Esto es opcional — si confías solo en lo que AFRUS envía, puedes desactivar tus tags de conversión **de Meta y GA4** en GTM y ahorrarte la configuración. No desactives las de Google Ads u otras plataformas: AFRUS no envía conversiones a esos destinos.
 
 2. **Los eventos de funnel (`add_to_cart`, `begin_checkout`, `add_payment_info`) no tienen claves de deduplicación cross-canal en este momento.** AFRUS genera UUIDs por disparo en el navegador y los envía al servidor, pero esos UUIDs no se exponen al `dataLayer`. Si necesitas que tus tags de GTM disparen estos eventos sin duplicar contra los de AFRUS, contacta al equipo de AFRUS para coordinar una mejora.
 
