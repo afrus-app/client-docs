@@ -64,7 +64,7 @@ Cada vez que el widget AFRUS dispara un evento, hace un `dataLayer.push({...})` 
 |----------------------|------|-----|
 | `event` | `'add_to_cart'` | Trigger |
 | `ecommerce.items[0].item_id` | string (= ID del widget) | Identifica el widget |
-| `ecommerce.value` | number | Monto seleccionado, como número. No aparece si aún no hay monto |
+| `ecommerce.value` | number | Monto seleccionado, como número. No aparece si no hay monto o es 0 |
 | `ecommerce.items[0].price` | number o string | El mismo monto, tal como lo guarda el widget |
 | `ecommerce.currency` | string | Moneda |
 
